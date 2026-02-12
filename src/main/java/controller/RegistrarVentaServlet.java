@@ -39,5 +39,6 @@ public class RegistrarVentaServlet extends HttpServlet {
         } else {
             resp.getWriter().println("Error al registrar venta.");
         }
+        req.getRequestDispatcher("menup.jsp").forward(req, resp);
     }
 }

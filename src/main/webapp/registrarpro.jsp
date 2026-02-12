@@ -6,8 +6,8 @@
 
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
 </head>
+
 <body class="bg-light">
 
 <div class="container d-flex justify-content-center align-items-center" style="height: 100vh;">
@@ -18,14 +18,21 @@
 
         <form action="producto" method="post">
 
+            <!-- Nombre -->
             <div class="mb-3">
                 <label class="form-label">Nombre del Producto</label>
                 <input type="text" class="form-control" name="nombre" required>
             </div>
 
+            <!-- Precio (solo números, sin negativos) -->
             <div class="mb-3">
                 <label class="form-label">Precio</label>
-                <input type="text" class="form-control" name="precio" required>
+                <input type="number"
+                       class="form-control"
+                       name="precio"
+                       step="0.01"
+                       min="0"
+                       required>
             </div>
 
             <div class="d-grid">
@@ -35,12 +42,20 @@
         </form>
 
         <div class="text-center mt-3">
-   			 <a href="menup.jsp" class="btn btn-secondary btn-lg">Volver al Menú</a>
-		</div>
+            <a href="menup.jsp" class="btn btn-secondary btn-lg">Volver al Menú</a>
+        </div>
 
     </div>
-
 </div>
+
+<!-- VALIDACIÓN EXTRA (evita negativos incluso pegando valores) -->
+<script>
+document.querySelector("input[name='precio']").addEventListener("input", function () {
+    if (parseFloat(this.value) < 0) {
+        this.value = "";
+    }
+});
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 

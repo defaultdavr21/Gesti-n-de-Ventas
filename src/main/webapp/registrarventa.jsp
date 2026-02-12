@@ -36,7 +36,7 @@
                 <select class="form-select" name="producto" required>
                     <% for (Producto p : productos) { %>
                         <option value="<%= p.getId() %>">
-                            <%= p.getNombre() %> — $<%= p.getPrecio() %>
+                            <%= p.getNombre() %> — $<%= String.format("%.2f", p.getPrecio()) %>
                         </option>
                     <% } %>
                 </select>
@@ -45,7 +45,12 @@
             <!-- Cantidad -->
             <div class="mb-3">
                 <label class="form-label">Cantidad</label>
-                <input type="number" class="form-control" name="cantidad" min="1" required>
+                <input type="number"
+                       class="form-control"
+                       name="cantidad"
+                       min="1"
+                       step="1"
+                       required>
             </div>
 
             <!-- Botón -->
@@ -63,6 +68,15 @@
 
     </div>
 </div>
+
+<!-- Validación adicional: evita negativos aunque los peguen -->
+<script>
+document.querySelector("input[name='cantidad']").addEventListener("input", function () {
+    if (this.value < 1) {
+        this.value = "";
+    }
+});
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
